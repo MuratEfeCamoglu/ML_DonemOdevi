@@ -26,7 +26,7 @@ CIKTI = os.path.join(BURASI, "Proje_Takip.pdf")
 # =====================================================================
 # VERİ – ilerledikçe burayı güncelle
 # =====================================================================
-GUNCELLEME_TARIHI = "2 Aralık 2026"
+GUNCELLEME_TARIHI = "8 Aralık 2026"
 SON_TESLIM = "20 Aralık 2026, 23:59"
 
 GENEL_DURUM = [
@@ -38,7 +38,7 @@ GENEL_DURUM = [
     ("3.2 Regresyon", "TAMAM", "RF test RMSE = 12.1 kg, R² = 0.79 (baseline 26.2 kg)"),
     ("3.3 Kümeleme", "TAMAM", "KMeans k=3: orta yaşlılar / genç kadınlar / genç erkekler"),
     ("3.4 Veri sızıntısı ve deney tasarımı", "TAMAM", "Üç görevde de uygulandı; raporda tartışılacak"),
-    ("GitHub deposu + README", "BEKLIYOR", "Notebook hazır, depo açılmadı"),
+    ("GitHub deposu + README", "TAMAM", "Depo açık; README, requirements.txt eklendi"),
     ("El yazısı rapor", "BEKLIYOR", "Öğrenci tarafından yazılacak"),
     ("Sözlü savunma hazırlığı", "BEKLIYOR", ""),
 ]
@@ -96,8 +96,8 @@ ISTEKLER = {
         ("Asıl kâğıtlar elden teslim", "BEKLIYOR", ""),
     ],
     "4.1 GitHub": [
-        ("Sonuçları yeniden üreten, yorumlanmış kod (Colab açılabilir)", "KISMEN", "Notebook yorumlu ve Run all çalışıyor"),
-        ("README: veri kaynağı ve çalıştırma adımları", "BEKLIYOR", ""),
+        ("Sonuçları yeniden üreten, yorumlanmış kod (Colab açılabilir)", "TAMAM", "Run all temiz ortamda uyarısız; README'de Colab adımları"),
+        ("README: veri kaynağı ve çalıştırma adımları", "TAMAM", "Veri kaynağı, kurulum, Colab ve yerel çalıştırma"),
         ("Kısa, anlamlı depo adı; link kısaltıcı yok", "BEKLIYOR", ""),
     ],
 }
@@ -136,7 +136,8 @@ YAPILANLAR = [
     ("Nihai test değerlendirmesi",
      "Test kümesi ilk ve tek kez kullanıldı. RF test Macro F1 0.758 (CV 0.768 ile tutarlı)."),
     ("Karmaşıklık matrisi ve sınıf raporu",
-     "Hatalar komşu sınıflar arasında (Normal ↔ Overweight_I). Type III F1 0.99, Normal 0.58."),
+     "98/418 hata; %55'i komşu sınıfa, 2+ düzey uzak 44 hatanın 27'si Normal–Obesity_I orta bandında. "
+     "Type III F1 0.99, Normal 0.58."),
     ("Notebook düzeni",
      "Boş hücreler silindi, başlık/açıklama hücreleri eklendi, hücre sırası Run all için düzeltildi, "
      "veri yolu taşınabilir yapıldı."),
@@ -150,8 +151,8 @@ YAPILANLAR = [
     ("Regresyon – nihai test",
      "RF test: MAE 6.6, RMSE 12.1 kg, R² 0.79, MAPE %8.8. Doğrusal: RMSE 19.4, R² 0.45."),
     ("Regresyon – hata analizi",
-     "Gerçek-tahmin grafiği. Büyük hatalar uç kilolarda (<60, 120+). Olası orijinal kayıtlarda MAE 8.8, "
-     "sentetiklerde 5.8 kg → test skoru gerçek kişiler için iyimser olabilir."),
+     "Gerçek-tahmin grafiği. Büyük hatalar uç kilolarda (<60, 120+). Olası orijinal kayıtlarda MAE 9.9, "
+     "sentetiklerde 5.5 kg → test skoru gerçek kişiler için iyimser olabilir."),
     ("Kümeleme – ön işleme",
      "8 özellik (Weight, NObeyesdad, Height yok). StandardScaler + OneHotEncoder yalnız eğitime fit; "
      "test aynı parametrelerle dönüştürüldü."),
@@ -166,6 +167,11 @@ YAPILANLAR = [
      "Tüm fit çağrıları yalnız eğitim verisinde; test her görevde yalnız son değerlendirmede. İki temiz "
      "çalıştırmada 60 çıktının hepsi birebir aynı, hata ve uyarı yok (~100 sn). Son pipeline'lara kendi "
      "ön işleyici kopyaları (clone) verildi."),
+    ("Son düzeltmeler (8 Aralık)",
+     "Sınıflandırma yorum hücresi eklendi. Kullanılmayan özelliklerin gerekçesi yazıldı; özellik seti "
+     "duyarlılık kontrolü eklendi (tüm özelliklerle CV: F1 0.768→0.841, RMSE 10.15→8.53 kg; ana sonuçlar "
+     "değişmedi). Sentetik/orijinal ayrımı tüm anket sütunlarını kapsayacak şekilde genişletildi. "
+     "Yeni kütüphane sürümlerindeki uyarılar giderildi. README, requirements.txt, .gitignore eklendi."),
 ]
 
 # Veri tanıma bulguları
@@ -178,6 +184,7 @@ VERI_TANIMA = [
     ("Tutarsız değer", "Anket sütunlarında %31–62 ondalıklı (SMOTE); Age %66 ondalıklı"),
     ("Etiket – BMI uyumu", "%4.9 uyumsuz; sınıf sınırlarında"),
     ("Sınırlılık", "Verinin ≈ %77'si SMOTE ile sentetik"),
+    ("Kullanılmayan özellikler", "SMOKE, SCC, CALC, MTRANS, TUE (ve kısmen CH2O, NCP); gerekçe notebook Bölüm 2"),
 ]
 
 # Ödev formatındaki sınıflandırma tablosu (Macro F1)
@@ -260,13 +267,16 @@ KARARLAR = [
      "Evet; veride keskin gruplar yok. Bunu gizlemedim; test silhouette'i aynı olduğu için kümeler kararlı."),
     ("Kümelemede hedef kullanıldı mı?",
      "Hayır. Obezite dağılımına yalnız kümeleme bittikten sonra, yorum amacıyla bakıldı."),
+    ("Neden tüm özellikler kullanılmadı?",
+     "Yorumlanabilir, demografi + beslenme/aktivite çekirdeği seçildi; SMOKE/SCC neredeyse sabit. Duyarlılık "
+     "kontrolü: tüm özelliklerle CV F1 0.841 – yani bir miktar performanstan vazgeçildi; sınırlılık olarak yazıldı."),
     ("Test skoru gerçek hayatı yansıtır mı?",
      "Kısmen. Olası orijinal kayıtlarda hata sentetiklerden yüksek; SMOTE kayıtları eğitimdeki komşularına "
      "çok benzediği için skor iyimser olabilir."),
 ]
 
 SIRADAKI = [
-    ("1", "GitHub", "Yedek notebook silinecek, README, depo açma, Colab'da açılabilirlik kontrolü"),
+    ("1", "GitHub", "Colab'da açılabilirlik kontrolü (README'deki adımlar)"),
     ("2", "El yazısı rapor", "Öğrenci kendi cümleleriyle yazar; tablo ve şekiller bu belgeden"),
     ("3", "Teslim", "CamScanner → tek PDF, doğru dosya adı, asılları elden teslim"),
     ("4", "Savunma", "Kararlar bölümündeki soruların provası"),
@@ -283,10 +293,25 @@ SEKILLER = [
 # =====================================================================
 # BİÇİM – genelde değiştirmeye gerek yok
 # =====================================================================
-FONT_DIR = r"C:\Windows\Fonts"
-pdfmetrics.registerFont(TTFont("Arial", os.path.join(FONT_DIR, "arial.ttf")))
-pdfmetrics.registerFont(TTFont("Arial-Bold", os.path.join(FONT_DIR, "arialbd.ttf")))
-pdfmetrics.registerFont(TTFont("Arial-Italic", os.path.join(FONT_DIR, "ariali.ttf")))
+# Türkçe karakterler için TrueType font: Windows'ta Arial, Linux/macOS'ta Arial ya da
+# metrik olarak uyumlu Liberation Sans aranır.
+FONT_ADAYLARI = [
+    (r"C:\Windows\Fonts", ("arial.ttf", "arialbd.ttf", "ariali.ttf")),
+    ("/Library/Fonts", ("Arial.ttf", "Arial Bold.ttf", "Arial Italic.ttf")),
+    ("/System/Library/Fonts/Supplemental", ("Arial.ttf", "Arial Bold.ttf", "Arial Italic.ttf")),
+    ("/usr/share/fonts/truetype/msttcorefonts", ("Arial.ttf", "Arial_Bold.ttf", "Arial_Italic.ttf")),
+    ("/usr/share/fonts/truetype/liberation", ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
+                                              "LiberationSans-Italic.ttf")),
+]
+for _klasor, _dosyalar in FONT_ADAYLARI:
+    _yollar = [os.path.join(_klasor, f) for f in _dosyalar]
+    if all(os.path.exists(y) for y in _yollar):
+        break
+else:
+    raise FileNotFoundError("Arial veya Liberation Sans bulunamadı; FONT_ADAYLARI listesine bir yol ekleyin.")
+pdfmetrics.registerFont(TTFont("Arial", _yollar[0]))
+pdfmetrics.registerFont(TTFont("Arial-Bold", _yollar[1]))
+pdfmetrics.registerFont(TTFont("Arial-Italic", _yollar[2]))
 pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="Arial-Bold", italic="Arial-Italic")
 
 LACIVERT = colors.HexColor("#1F3A5F")

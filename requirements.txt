@@ -1,0 +1,9 @@
+# Notebook (ML_PROJE.ipynb)
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2   # OneHotEncoder(sparse_output=...) için en az 1.2
+matplotlib>=3.6
+jupyter
+
+# Takip PDF'i (takip/takip_pdf_olustur.py)
+reportlab>=3.6
