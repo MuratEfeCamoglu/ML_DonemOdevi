@@ -50,7 +50,7 @@ Bölme: %80 eğitim (1.669) / %20 test (418), `stratify=NObeyesdad`, `random_sta
 | Doğrusal Regresyon | 19.05 | 15.38 | 19.39 | 0.453 | %19.9 |
 | **Random Forest** (seçilen) | **10.15** | **6.62** | **12.14** | **0.786** | **%8.8** |
 
-- `NObeyesdad` ve `Height` özellik olarak kullanılmamıştır (hedefi doğrudan ele verirler).
+- `NObeyesdad` özellik olarak kullanılmamıştır: kilodan (BMI'dan) türetildiği için hedefi ele verir. `Height` burada kullanılır; boy, kiloyu belirleyen meşru bir girdidir.
 - Random Forest eğitimde RMSE 3.66 ile aşırı uyum gösterir; Doğrusal Regresyon eksik uyumludur.
 
 ### 2.3 Kümeleme – hedef yok
