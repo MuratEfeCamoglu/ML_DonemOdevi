@@ -77,6 +77,9 @@ figures/                                     # Notebook'un ürettiği grafikler
   ├─ regresyon_gercek_tahmin.png
   ├─ kumeleme_k_secimi.png
   └─ kumeleme_pca.png
+rapor/
+  ├─ Rapor.pdf                               # Proje raporu (PDF)
+  └─ Rapor.md                                # Proje raporu (metin)
 takip/
   ├─ takip_pdf_olustur.py                    # Proje takip belgesini üreten betik
   └─ Proje_Takip.pdf                         # Proje takip belgesi
