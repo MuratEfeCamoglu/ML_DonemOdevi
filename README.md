@@ -80,9 +80,6 @@ figures/                                     # Notebook'un ürettiği grafikler
 rapor/
   ├─ Rapor.pdf                               # Proje raporu (PDF)
   └─ Rapor.md                                # Proje raporu (metin)
-takip/
-  ├─ takip_pdf_olustur.py                    # Proje takip belgesini üreten betik
-  └─ Proje_Takip.pdf                         # Proje takip belgesi
 ```
 
 ---
@@ -125,14 +122,6 @@ jupyter nbconvert --to notebook --execute --inplace ML_PROJE.ipynb
 ```
 
 Grafikler `figures/` klasörüne yeniden yazılır.
-
-### 4.3 Takip PDF'i
-
-```bash
-python takip/takip_pdf_olustur.py
-```
-
-Windows'ta Arial, Linux/macOS'ta Arial ya da Liberation Sans fontunu kullanır.
 
 ---
 
