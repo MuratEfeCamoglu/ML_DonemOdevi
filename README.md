@@ -1,5 +1,14 @@
 # ML_DonemOdevi – Bir Veri Kümesi, Üç Problem
 
+## ▶️ [Notebook'u Google Colab'da aç](https://colab.research.google.com/github/MuratEfeCamoglu/ML_DonemOdevi/blob/main/ML_PROJE.ipynb)
+
+[![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MuratEfeCamoglu/ML_DonemOdevi/blob/main/ML_PROJE.ipynb)
+
+> **Colab bağlantısı:** https://colab.research.google.com/github/MuratEfeCamoglu/ML_DonemOdevi/blob/main/ML_PROJE.ipynb
+> Açtıktan sonra: **Çalışma zamanı → Tümünü çalıştır** (veri dosyası otomatik indirilir).
+
+---
+
 **Ders:** BMM4111 Makine Öğrenmesi – Dönem Ödevi (Balıkesir Üniversitesi, Bilgisayar Mühendisliği)
 **Hazırlayan:** Murat Efe Çamoğlu
 
@@ -12,8 +21,6 @@ Aynı veri kümesinden, hedef değişken değiştirilerek üç problem kurulmuş
 | Kümeleme | yok (gözetimsiz) | KMeans (k dirsek + silhouette ile seçildi) |
 
 Tüm kod ve yorumlar tek bir notebook'tadır: [`ML_PROJE.ipynb`](ML_PROJE.ipynb)
-
-[![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/MuratEfeCamoglu/ML_DonemOdevi/blob/main/ML_PROJE.ipynb)
 
 ---
 
